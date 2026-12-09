@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="두툼한 국내산 삼겹살과 정겨운 한 끼, 고기굽는날">
+  <title>고기굽는날 | 오늘은 삼겹살</title>
+  <style>
+    :root { --ink:#24211e; --cream:#f7f2e9; --paper:#fffdf8; --orange:#e65e2f; --muted:#82796f; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; color:var(--ink); background:var(--cream); font-family:"Pretendard","Noto Sans KR",Arial,sans-serif; }
+    a { color:inherit; text-decoration:none; }
+    .wrap { width:min(1080px, calc(100% - 40px)); margin:auto; }
+    header { height:76px; display:flex; align-items:center; justify-content:space-between; }
+    .logo { font-size:21px; font-weight:900; letter-spacing:-1px; }
+    .logo span { color:var(--orange); }
+    nav { display:flex; gap:28px; font-size:14px; font-weight:700; }
+    nav a:hover { color:var(--orange); }
+    .hero { min-height:530px; overflow:hidden; position:relative; display:flex; align-items:center; border-radius:24px; color:white; background:linear-gradient(90deg,rgba(22,18,15,.87),rgba(22,18,15,.25)),radial-gradient(ellipse at 76% 50%,#ed8b48 0,#9a4528 36%,#39241d 72%); }
+    .hero:after { content:"🥩"; position:absolute; right:6%; top:50%; transform:translateY(-50%) rotate(-13deg); font-size:clamp(150px,25vw,290px); filter:drop-shadow(0 20px 20px #1b100c66); }
+    .hero-copy { position:relative; z-index:1; padding:64px; max-width:600px; }
+    .eyebrow { color:#ffc494; font-size:13px; font-weight:800; letter-spacing:2px; }
+    h1 { margin:16px 0; font-size:clamp(42px,7vw,76px); line-height:1.12; letter-spacing:-3px; }
+    h1 em { color:#ff9b62; font-style:normal; }
+    .hero p { color:#f5e6dc; line-height:1.8; margin:0 0 28px; }
+    .button { display:inline-block; background:var(--orange); color:#fff; padding:14px 22px; border-radius:999px; font-weight:800; transition:transform .2s,background .2s; }
+    .button:hover { transform:translateY(-2px); background:#c94a24; }
+    section { padding:76px 0; }
+    .section-head { display:flex; align-items:end; justify-content:space-between; gap:20px; margin-bottom:28px; }
+    .section-head h2 { font-size:32px; letter-spacing:-1.5px; margin:8px 0 0; }
+    .section-head p { color:var(--muted); margin:0; }
+    .tag { color:var(--orange); font-size:12px; font-weight:900; letter-spacing:1.5px; }
+    .menus { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+    .card { background:var(--paper); padding:24px; border-radius:18px; border:1px solid #eee5d9; }
+    .food { height:140px; display:grid; place-items:center; font-size:76px; background:linear-gradient(135deg,#f4dfc9,#f9efe2); border-radius:13px; margin-bottom:20px; }
+    .card h3 { margin:0 0 8px; font-size:19px; }
+    .card p { margin:0; color:var(--muted); font-size:14px; line-height:1.6; }
+    .price { display:block; margin-top:18px; color:var(--orange); font-weight:900; }
+    .story { display:grid; grid-template-columns:1fr 1fr; gap:36px; align-items:center; background:#28221e; color:white; border-radius:22px; padding:38px; }
+    .story-art { min-height:250px; display:grid; place-items:center; border-radius:16px; background:radial-gradient(circle at 50% 55%,#f4a45f,#7c3924 55%,#3a2922 80%); font-size:120px; }
+    .story h2 { font-size:30px; letter-spacing:-1px; margin:10px 0 14px; }
+    .story p { color:#d8c9bd; line-height:1.8; margin:0; }
+    .info { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    .info-box { background:var(--paper); border-radius:18px; padding:27px; border:1px solid #eee5d9; }
+    .info-box h3 { margin:0 0 15px; }
+    .info-box p { color:var(--muted); line-height:1.8; margin:0; }
+    footer { padding:26px 0 38px; color:var(--muted); font-size:13px; border-top:1px solid #e9dfd3; }
+    footer .wrap { display:flex; justify-content:space-between; gap:20px; }
+    @media(max-width:700px) {
+      .wrap { width:min(100% - 28px, 540px); }
+      header { height:66px; } nav { gap:14px; font-size:12px; }
+      .hero { min-height:490px; border-radius:18px; }
+      .hero-copy { padding:34px 26px; } .hero:after { top:auto; bottom:-20px; right:-8px; transform:none; opacity:.55; }
+      .menus { grid-template-columns:1fr; } .food { height:110px; }
+      section { padding:56px 0; } .section-head { align-items:start; flex-direction:column; }
+      .story { grid-template-columns:1fr; padding:22px; } .story-art { min-height:180px; font-size:90px; }
+      .info { grid-template-columns:1fr; } footer .wrap { flex-direction:column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <a class="logo" href="#home">고기굽는날<span>●</span></a>
+    <nav aria-label="주요 메뉴">
+      <a href="#menu">메뉴</a><a href="#story">우리 가게</a><a href="#visit">오시는 길</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero wrap" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow">GOOD MEAT, GOOD DAY</div>
+        <h1>오늘은<br><em>삼겹살</em> 어때요?</h1>
+        <p>두툼하게 썰어 노릇하게 구운 고기 한 점.<br>정겨운 한 끼가 생각날 때, 고기굽는날로 오세요.</p>
+        <a class="button" href="#visit">매장 찾아오기　→</a>
+      </div>
+    </section>
+
+    <section class="wrap" id="menu">
+      <div class="section-head">
+        <div><div class="tag">OUR FAVORITES</div><h2>잘 나가는 메뉴</h2></div>
+        <p>좋은 고기를 정성껏 준비합니다.</p>
+      </div>
+      <div class="menus">
+        <article class="card"><div class="food" aria-hidden="true">🥓</div><h3>생삼겹살</h3><p>두툼하고 촉촉한 국내산 삼겹살</p><span class="price">15,000원 / 180g</span></article>
+        <article class="card"><div class="food" aria-hidden="true">🍖</div><h3>생목살</h3><p>담백한 육즙이 가득한 돼지 목살</p><span class="price">15,000원 / 180g</span></article>
+        <article class="card"><div class="food" aria-hidden="true">🍲</div><h3>김치찌개</h3><p>고기 먹고 꼭 생각나는 칼칼한 찌개</p><span class="price">8,000원</span></article>
+      </div>
+    </section>
+
+    <section class="wrap" id="story">
+      <div class="story">
+        <div class="story-art" aria-hidden="true">🔥🥩</div>
+        <div><div class="tag">ABOUT US</div><h2>고기 굽는 냄새,<br>함께하는 즐거움</h2><p>매일 신선한 고기를 준비하고, 가장 맛있는 온도로 구워 드립니다. 가족, 친구와 편하게 들러 따뜻한 한 끼 즐기고 가세요.</p></div>
+      </div>
+    </section>
+
+    <section class="wrap" id="visit">
+      <div class="section-head"><div><div class="tag">COME ON IN</div><h2>매장 안내</h2></div></div>
+      <div class="info">
+        <div class="info-box"><h3>📍 주소</h3><p>서울시 마포구 맛있는길 12<br>고기굽는날</p></div>
+        <div class="info-box"><h3>🕒 영업시간</h3><p>매일 11:30 – 23:00<br>라스트오더 22:00</p></div>
+      </div>
+      <p style="text-align:center;margin:28px 0 0"><a class="button" href="tel:02-1234-5678">전화로 예약하기　02-1234-5678</a></p>
+    </section>
+  </main>
+
+  <footer><div class="wrap"><span>© 2026 고기굽는날</span><span>주소와 전화번호를 실제 매장 정보로 바꿔주세요.</span></div></footer>
+</body>
+</html>
